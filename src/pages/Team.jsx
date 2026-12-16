@@ -1,142 +1,142 @@
 import React from 'react';
-import Header from '../components/Header';
+import BondBackdrop from '../components/BondBackdrop';
 import Card from '../components/Card';
-import bgrn from '../assets/bgrnd.jpg';
-import img1 from '../assets/profiles/img1.jpg';
-import img2 from '../assets/profiles/img2.jpg';
-import img3 from '../assets/profiles/img3.jpeg';
-import img4 from '../assets/profiles/img4.jpg';
-import img5 from '../assets/profiles/img5.jpeg';
-import img6 from '../assets/profiles/img6.jpeg';
-// import img7 from '../assets/profiles/img7.jpeg';
-import img8 from '../assets/profiles/img8.jpg';
-import img9 from '../assets/profiles/img9.jpg';
-import img10 from '../assets/profiles/img10.jpeg';
-import img11 from '../assets/profiles/img11.jpg';
-// import img12 from '../assets/profiles/shivam.png';
-// import img13 from '../assets/profiles/img13.jpeg';
-import img14 from '../assets/profiles/img14.png';
-// import img15 from '../assets/profiles/img15.jpeg';
-// import img16 from '../assets/profiles/img16.jpeg';
-import img17 from '../assets/profiles/img17.jpeg';
-import img18 from '../assets/profiles/img18.jpg';
-import img19 from '../assets/profiles/img19.png';
-import img20 from '../assets/profiles/img20.jpg';
-import img21 from '../assets/profiles/img21.jpg';
-import img22 from '../assets/profiles/img22.jpg';
-import img23 from '../assets/profiles/img23.jpg';
-import img24 from '../assets/profiles/img24.jpg';
-import img25 from '../assets/profiles/img25.jpeg';
-// import img26 from '../assets/profiles/img26.jpeg';
-import img27 from '../assets/profiles/img27.jpg';   // vipul amrutkar
-// import img28 from '../assets/profiles/img28.jpeg';
-import img29 from '../assets/profiles/img29.jpg';
-import img30 from '../assets/profiles/img30.jpg';
-import img31 from '../assets/profiles/img14.png';
-import img32 from '../assets/profiles/img32.jpg';
-// import img33 from '../assets/profiles/img33.jpeg';
-// import img34 from '../assets/profiles/img34.jpeg';
-// import img35 from '../assets/profiles/img35.jpeg';
-// import img36 from '../assets/profiles/img36.jpeg';
-import Footer from '../components/Footer';
-import { useEffect } from "react";
-import { image } from 'framer-motion/client';
-const Team = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-  
-  const teamMembers = [
-    // Faculty Advisor
-  
-    { "name": "Sudarshan Vijay", "email": "sudarshan.vijay@iitb.ac.in", "position": "Faculty Advisor", "division": "Faculty Advisor", "image": img1 },
-    
-    { "name": "Sandip Roy", "email": "sr@iitb.ac.in", "position": "Faculty Advisor", "division": "Faculty Advisor", "image": img2},
+import { Reveal, RevealGroup, RevealItem } from '../components/motion';
 
-    // Advisors
-    { "name": "Vipul Amrutkar", "email": "23d0139@iitb.ac.in", "position": "PhD Advisor", "division": "Advisors", "image": img27 },
-    { "name": "Maithri Suresh", "email": "maithri@iitb.ac.in", "position": "UG Dual Degree", "division": "Advisors", "image": img22 },
-  
-    // Team Lead
-    { "name": "Saransh Vottery ", "email": "22B0348@iitb.ac.in", "position": "Team Lead", "division": "Team Leads", "image": img10 },
-    { "name": "Yogesh Dangi", "email": "yogesh.dangi@iitb.ac.in", "position": "Team Lead", "division": "Team Leads", "image": img9 },
-  
-    // Research & Development
-    { "name": "Jayant Deshmukh", "email": "23B0431@iitb.ac.in", "position": "Subsystem Lead", "division": "Research & Development", "image": img23 },
-    // { "name": "Arush Gaur", "email": "210020022@iitb.ac.in", "position": "Senior Advisor", "division": "Research Subsystem", "image": img11 },
-    // { "name": "Pranav P. Kawade", "email": "23B0372@iitb.ac.in", "position": "Research Associate", "division": "Research Subsystem" },
-    // { "name": "Sai Tambaku", "email": "23B0351@iitb.ac.in", "position": "Research Associate", "division": "Research Subsystem" },
-    { "name": "Shivam Gupta", "email": "23b0309@iitb.ac.in", "position": "Subsystem Engineer", "division": "Research & Development" ,"image": img31},
-    { "name": " Chalam", "email": "24b1821@iitb.ac.in", "position": "Subsystem Engineer", "division": "Research & Development" , "image":  img32},
-    // { "name": "Eshika Mishra", "email": "23B0371@iitb.ac.in", "position": "Research Associate", "division": "Research Subsystem" },
-   
-    // Process Simulation
-    // { "name": "Gayatri Moghe", "email": "22b2451@iitb.ac.in", "position": "Process and Manufacturing Lead", "division": "Process and Manufacturing Subsystem", "image": img17 },
-    // { "name": "Shruti", "email": "210020132@iitb.ac.in", "position": "Senior Advisor", "division": "Process and Manufacturing Subsystem", "image": img18 },
-    // { "name": "Manas Agarwal", "email": "210020074@iitb.ac.in", "position": "Senior Advisor", "division": "Process and Manufacturing Subsystem", "image": img19 },
-    // { "name": "Mahesh Naik", "email": "23b0350@iitb.ac.in", "position": "Process and Manufacturing Engineer", "division": "Process and Manufacturing Subsystem" },
-    { "name": "OJAS PATHAK", "email": "23b0428@iitb.ac.in", "position": "Subsystem Lead", "division": "Process Simulation" , "image": img29 },
-    { "name": "A Naveen", "email": "naveeen1125@gmail.com", "position": "Subsystem Engineer", "division": "Process Simulation", image: img20 },
+// Faculty Advisors
+import sudarshanVijay from '../assets/profiles/img1.jpg';
+import sandipRoy from '../assets/profiles/img2.jpg';
 
-    { "name": "Arpit Vikram Prajapati ", "email": "23B0371@iitb.ac.in", "position": "Subsystem Engineer", "division": "Process Simulation" , "image": img30},
-    
-   
-    // { "name": "Sivakrishna Sasi", "email": "23B2237@iitb.ac.in", "position": "Process and Manufacturing Engineer", "division": "Process and Manufacturing Subsystem" },
-    // { "name": "Arth Trivedy", "email": "23b0380@iitb.ac.in", "position": "Process and Manufacturing Engineer", "division": "Process and Manufacturing Subsystem" },
-    
-    // Instrumentation
-    // { "name": "Shivani", "email": "22b0349@iitb.ac.in", "position": "Control and Automation Lead", "division": "Control and Automation Subsystem" },
-    // { "name": "Maithri Suresh", "email": "210020072@iitb.ac.in", "position": "Senior Advisor", "division": "Control and Automation Subsystem" },
-    // { "name": "Mridul Choudhary", "email": "23b3933@iitb.ac.in", "position": "Control and Automation Engineer", "division": "Control and Automation Subsystem" },
-    // { "name": "Renudhruva S", "email": "renudhruvas@gmail.com", "position": "Control and Automation Engineer", "division": "Control and Automation Subsystem" },
-    // { "name": "Mohith H", "email": "iammohith2004@gmail.com", "position": "Control and Automation Engineer", "division": "Control and Automation Subsystem" },
-    // { "name": "Mohammad Hasaan Naurez", "email": "hasaannaurez777@gmail.com", "position": "Control and Automation Engineer", "division": "Control and Automation Subsystem" },
-    { "name": "Param Aghera", "email": "23b0447@iitb.ac.in", "position": "Subsystem Lead", "division": "Instrumentation" , image: img24 },
-    { "name": "Om Anghan", "email": "23b0338@iitb.ac.in", "position": "Subsystem Engineer", "division": "Instrumentation" , image: img21 },
-    
-    // Business Subsystem
-    // { "name": "Yogesh Dangi", "email": "yogesh.dangi@iitb.ac.in", "position": "Business Lead", "division": "Business Subsystem" },
-    // { "name": "Riddhi Agarwal", "email": "riddhi2009@live.com", "position": "Senior Advisor", "division": "Business Subsystem" },
-    // { "name": "Vassu Sharma", "email": "23b0409@iitb.ac.in", "position": "Business Associate", "division": "Business Subsystem" },
-    // { "name": "Paresh Kumar Sabar", "email": "23b0328@iitb.ac.in", "position": "Business Associate", "division": "Business Subsystem" },
-    // { "name": "Ishaan Srivastava", "email": "ishaan0719@gmail.com", "position": "Business Associate", "division": "Business Subsystem" }
-    { "name": "Renudhruva S", "email": "23b0445@iitb.ac.in", "position": "Subsystem Lead", "division": "Business" , image: img25 },
+// Team 2026–27
+import omAnghan from '../assets/team-2026/om-anghan.jpg';
+import jayantDeshmukh from '../assets/team-2026/jayant-deshmukh.jpg';
+import pranjalUniyal from '../assets/team-2026/pranjal-uniyal.jpg';
+import amanDisa from '../assets/team-2026/aman-disa.jpg';
+import mananAgrawal from '../assets/team-2026/manan-agrawal.jpg';
+import manoharKadiyam from '../assets/team-2026/manohar-kadiyam.jpg';
+import omGaur from '../assets/team-2026/om-gaur.jpg';
+import dharshanaD from '../assets/team-2026/dharshana-d.jpg';
+import gopalaZanwar from '../assets/team-2026/gopala-zanwar.jpg';
+import tanushGoyal from '../assets/team-2026/tanush-goyal.jpg';
+import rudranshGolhani from '../assets/team-2026/rudransh-golhani.jpg';
+import ishaanGanesh from '../assets/team-2026/ishaan-ganesh.jpg';
+import tanviSarode from '../assets/team-2026/tanvi-sarode.jpg';
+import eshanBansal from '../assets/team-2026/eshan-bansal.jpg';
+import aishwaryaBobade from '../assets/team-2026/aishwarya-bobade.jpg';
+import navneetKumar from '../assets/team-2026/navneet-kumar.jpg';
+import davidBanjare from '../assets/team-2026/david-banjare.jpg';
+import anubhavDas from '../assets/team-2026/anubhav-das.jpg';
+import paritoshTupkary from '../assets/team-2026/paritosh-tupkary.jpg';
+import aaravKapadia from '../assets/team-2026/aarav-kapadia.jpg';
+import arnavSingh from '../assets/team-2026/arnav-singh.jpg';
+import priyamMehta from '../assets/team-2026/priyam-mehta.jpg';
+import shlokPatel from '../assets/team-2026/shlok-patel.jpg';
+import arnavGanguly from '../assets/team-2026/arnav-ganguly.jpg';
+import adityaSingla from '../assets/team-2026/aditya-singla.jpg';
+import samidhaLandge from '../assets/team-2026/samidha-landge.jpg';
+import sanjanaPS from '../assets/team-2026/sanjana-ps.jpg';
+import mmNiranjan from '../assets/team-2026/m-m-niranjan.jpg';
+import harshitGoplani from '../assets/team-2026/harshit-goplani.jpg';
 
-  ];
-  
-  
-  const groupedMembers = teamMembers.reduce((acc, member) => {
-    if (!acc[member.division]) {
-      acc[member.division] = [];
-    }
-    acc[member.division].push(member);
-    return acc;
-  }, {});
+// Sections render in this order.
+const teamSections = [
+  {
+    title: 'Faculty Advisor',
+    members: [
+      { name: 'Sudarshan Vijay', email: 'sudarshan.vijay@iitb.ac.in', position: 'Faculty Advisor', image: sudarshanVijay },
+      { name: 'Sandip Roy', email: 'sr@iitb.ac.in', position: 'Faculty Advisor', image: sandipRoy },
+    ],
+  },
+  {
+    title: 'Team Leads',
+    members: [
+      { name: 'Om Anghan', position: 'Team Lead', image: omAnghan },
+      { name: 'Jayant Deshmukh', position: 'Team Lead', image: jayantDeshmukh },
+    ],
+  },
+  {
+    title: 'Subsystem Leads',
+    members: [
+      { name: 'Pranjal Uniyal', position: 'Subsystem Lead, R&D', image: pranjalUniyal },
+      { name: 'Aman Disa', position: 'Subsystem Lead, Process Simulation', image: amanDisa },
+      { name: 'Manan Agrawal', position: 'Subsystem Lead, Design & Control', image: mananAgrawal },
+      { name: 'Manohar Kadiyam', position: 'Subsystem Lead, Business & Media', image: manoharKadiyam },
+    ],
+  },
+  {
+    title: 'Research & Development',
+    members: [
+      { name: 'Om Gaur', position: 'Engineer', image: omGaur },
+      { name: 'Dharshana D', position: 'Engineer', image: dharshanaD },
+      { name: 'Gopala Zanwar', position: 'Engineer', image: gopalaZanwar },
+      { name: 'Tanush Goyal', position: 'Engineer', image: tanushGoyal },
+      { name: 'Rudransh Golhani', position: 'Engineer', image: rudranshGolhani },
+    ],
+  },
+  {
+    title: 'Process Simulation',
+    members: [
+      { name: 'Ishaan Ganesh', position: 'Engineer', image: ishaanGanesh },
+      { name: 'Tanvi Sarode', position: 'Engineer', image: tanviSarode },
+      { name: 'Eshan Bansal', position: 'Engineer', image: eshanBansal },
+      { name: 'Aishwarya Bobade', position: 'Engineer', image: aishwaryaBobade },
+      { name: 'Navneet Kumar', position: 'Engineer', image: navneetKumar },
+    ],
+  },
+  {
+    title: 'Design & Control',
+    members: [
+      { name: 'David Banjare', position: 'Engineer', image: davidBanjare },
+      { name: 'Anubhav Das', position: 'Engineer', image: anubhavDas },
+      { name: 'Paritosh Tupkary', position: 'Engineer', image: paritoshTupkary },
+      { name: 'Aarav Kapadia', position: 'Engineer', image: aaravKapadia },
+      { name: 'Arnav Singh', position: 'Engineer', image: arnavSingh },
+      { name: 'Priyam Mehta', position: 'Engineer', image: priyamMehta },
+      { name: 'Shlok Bharatkumar Patel', position: 'Engineer', image: shlokPatel },
+    ],
+  },
+  {
+    title: 'Business & Media',
+    members: [
+      { name: 'Arnav Ganguly', position: 'Associate', image: arnavGanguly },
+      { name: 'Aditya Singla', position: 'Associate', image: adityaSingla },
+      { name: 'Samidha Landge', position: 'Associate', image: samidhaLandge },
+      { name: 'Sanjana P S', position: 'Associate', image: sanjanaPS },
+      { name: 'M M Niranjan', position: 'Associate', image: mmNiranjan },
+      { name: 'Harshit Goplani', position: 'Associate', image: harshitGoplani },
+    ],
+  },
+];
 
-  return (
-    <div>
-      <Header />
-      <div className="p-6 mt-32">
-        {Object.keys(groupedMembers).map((division) => (
-          <div key={division} className="mb-12">
-            <h1 className="text-2xl font-bold text-center text-white">{division}</h1>
-            <div className="flex flex-wrap gap-6 justify-center mt-6">
-              {groupedMembers[division].map((member, index) => (
-                <Card
-                  key={index}
-                  name={member.name}
-                  image={member.image}  // Ensure you have an image or use a placeholder
-                  position={member.position}
-                  email={member.email}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <Footer/>
-    </div>
-  );
-};
+const Team = () => (
+  <div className='relative'>
+  <BondBackdrop />
+  <div className='page-container relative pb-16 pt-32 md:pt-40'>
+    <Reveal className='mx-auto max-w-2xl text-center'>
+      <p className='eyebrow mb-4'>2026–27</p>
+      <h1 className='heading-lg'>Our Team</h1>
+      <p className='body-text mt-6'>The people behind Team ChemEca, from faculty advisors to every subsystem.</p>
+    </Reveal>
+
+    {teamSections.map((section, i) => (
+      <section key={section.title} className='mt-16 md:mt-24' aria-labelledby={`team-section-${i}`}>
+        <Reveal>
+          <h2 id={`team-section-${i}`} className='heading-md text-center'>
+            {section.title}
+          </h2>
+          <div className='mx-auto mt-4 h-px w-16 bg-accent/60' aria-hidden='true' />
+        </Reveal>
+        <RevealGroup className='mt-8 flex flex-wrap justify-center gap-3 sm:gap-5' stagger={0.06} amount={0.05}>
+          {section.members.map((member) => (
+            <RevealItem key={member.name} className='w-[calc(50%-0.375rem)] sm:w-52 lg:w-56'>
+              <Card name={member.name} image={member.image} position={member.position} email={member.email} />
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </section>
+    ))}
+  </div>
+  </div>
+);
 
 export default Team;
