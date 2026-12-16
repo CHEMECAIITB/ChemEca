@@ -1,24 +1,52 @@
 import React from 'react';
-import { FiMail } from "react-icons/fi";
-import logo from '../assets/logo.png';
+import { FiMail } from 'react-icons/fi';
 
+const initialsOf = (name) =>
+  name
+    .replace(/^Prof\.\s*/, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+// Team member card. The email button is always visible, so it works on touch screens.
 function Card({ name, image, position, email }) {
   return (
-    <div className='mt-5 w-11/12 sm:w-80 lg:w-96 h-auto p-5 rounded-xl backdrop-blur-3xl bg-green-50 bg-opacity-10 flex flex-col items-center shadow-xl relative group transition-transform duration-300 hover:scale-105'>
-
-      <img src={image} alt={name} className='rounded-full w-28 sm:w-36 md:w-40 h-auto aspect-square mt-3 object-cover' />
-      
-      <h1 className='text-lg sm:text-xl mt-4 font-medium text-white text-center'>{name}</h1>
-      <h2 className='text-sm sm:text-base font-normal text-white text-center'>{position}</h2>
-
-      {/* Overlay */}
-      <div className='overlay absolute inset-0 bg-black bg-opacity-80 flex flex-col items-center justify-center text-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 '>
-        <img src={logo} alt="ChemEca Logo" className='w-2/3 sm:w-1/2 mb-5' />
-        <a href={`mailto:${email}`} aria-label={`Email ${name}`}>
-          <FiMail className='w-7 h-7 sm:w-8 sm:h-8 text-white -mt-20' />
-        </a>
+    <div className='card card-hover group flex h-full flex-col items-center px-3 py-6 text-center sm:px-5 sm:py-8'>
+      <div className='rounded-full p-[3px] bg-gradient-to-br from-accent/70 via-white/10 to-transparent transition duration-300 group-hover:from-accent'>
+        {image ? (
+          <img
+            src={image}
+            alt={name}
+            loading='lazy'
+            decoding='async'
+            width={144}
+            height={144}
+            className='h-24 w-24 rounded-full bg-raised object-cover object-top sm:h-32 sm:w-32 md:h-36 md:w-36'
+          />
+        ) : (
+          <div
+            role='img'
+            aria-label={name}
+            className='flex h-24 w-24 items-center justify-center rounded-full bg-raised font-display text-3xl font-semibold sm:h-32 sm:w-32 md:h-36 md:w-36'
+          >
+            {initialsOf(name)}
+          </div>
+        )}
       </div>
-
+      <h3 className='mt-4 font-display text-base font-semibold leading-snug text-ink sm:text-lg'>{name}</h3>
+      <p className='mt-1 text-xs leading-snug text-muted sm:text-sm'>{position}</p>
+      {email && (
+        <a
+          href={`mailto:${email}`}
+          aria-label={`Email ${name}`}
+          className='mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent'
+        >
+          <FiMail className='h-4 w-4' />
+        </a>
+      )}
     </div>
   );
 }

@@ -1,43 +1,92 @@
 import React, { useEffect } from 'react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import { useSearchParams } from 'react-router-dom';
+import { FiAward } from 'react-icons/fi';
+import AchievementCard from '../components/AchievementCard';
+import { oacrcCertificate, OACRC_SECTION_ID } from '../data/updates2026';
 import CompCard from '../components/CompCard';
+import { Reveal, RevealGroup, RevealItem } from '../components/motion';
+import OCC from '../assets/Occ.webp';
+import CC from '../assets/CC.webp';
+import IC from '../assets/IC.webp';
 
-import OCC from '../assets/Occ.png';
-import CC from '../assets/CC.png';
-import IC from '../assets/IC.png';
+const competitions = [
+  {
+    title: 'OpenAir Carbon Removal Challenge',
+    image: OCC,
+    about: 'Carbon removal is far from where it needs to be in the near future to avert the worst effects of climate change. The OpenAir Carbon Removal Challenge provides students from colleges and universities around the world an opportunity to work towards safeguarding their future. They will not only design and build solutions that remove excess carbon from the environment, which will help accelerate carbon tech innovation, but also build connections that will bring the next generation of talented engineers, thinkers, and designers into this important sector. The very best approaches will be selected as finalists for an in-person showcase in New York City in May 2025.',
+  },
+  {
+    title: 'ChemE Cube',
+    image: CC,
+    about: "Launched in 2020 by the RAPID Manufacturing Institute®, ChemE Cube is an annual student competition where undergraduate university teams design, build, and demonstrate a 1 cubic foot plant to produce a chemistry defined in the annual problem statement. Teams compete on cube performance via a head-to-head duel and promote their technology through a 1-minute ad, poster, and 20-minute 'shark tank' style pitch to a panel of mock investors.",
+  },
+  {
+    title: 'IChemE Young Engineers Awards',
+    image: IC,
+    about: 'Recognising new and emerging talent is hugely important. The IChemE Young Engineers Awards for Innovation and Sustainability (YEAIS) celebrates the ideas and innovation emerging in the chemical engineering profession, as well as those innovative ideas being shared by young people who could become our future chemical engineers, supporting IChemE’s vision of engineering a more sustainable world.',
+  },
+];
+
+const oacrcAchievement = {
+  id: OACRC_SECTION_ID,
+  title: 'Honourable Mention — OpenAir Carbon Removal Challenge (OACRC) 2026',
+  badge: 'Top 8 Teams Worldwide (Out of 33 Participating Teams)',
+  image: oacrcCertificate,
+  imageAlt: 'OACRC 2026 Honourable Mention announcement with the certificate awarded to Indian Institute of Technology Bombay for its HVAC Integrated Direct Air Carbon Capture Unit',
+  paragraphs: [
+    'Representing IIT Bombay, Team ChemEca received an Honourable Mention at the OpenAir Carbon Removal Challenge (OACRC) 2026, placing in the Top 8 of 33 teams worldwide for its HVAC-Integrated Direct Air Capture (DAC) system.',
+    'The system uses existing air-conditioning infrastructure to capture CO₂ from indoor air, a practical route to carbon removal at scale. The recognition reflects the team’s work across research, engineering and system integration, and marks another step in taking carbon removal from the lab into real buildings.',
+  ],
+};
+
+// Scroll to a section named in the URL (?section=...), once the page transition has finished.
+function useScrollToSection() {
+  const [params] = useSearchParams();
+  const target = params.get('section');
+  useEffect(() => {
+    if (!target) return undefined;
+    const timer = setTimeout(() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, 650);
+    return () => clearTimeout(timer);
+  }, [target]);
+}
 
 const Comp = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
+  useScrollToSection();
   return (
-    <>
-      <Header />
-
-      <div className="mt-28 px-4 md:px-10 flex flex-col gap-10">
-        <CompCard
-          title="OpenAir Carbon Removal Challenge"
-          about={`Carbon removal is far from where it needs to be in the near future to avert the worst effects of climate change. The OpenAir Carbon Removal Challenge provides students from colleges and universities around the world an opportunity to work towards safeguarding their future. They will not only design and build solutions that remove excess carbon from the environment, which will help accelerate carbon tech innovation, but also build connections that will bring the next generation of talented engineers, thinkers, and designers into this important sector. The very best approaches will be selected as finalists for an in-person showcase in New York City in May 2025.`}
-          image={OCC}
-        />
-
-        <CompCard
-          title="ChemE Cube"
-          about={`Launched in 2020 by the RAPID Manufacturing Institute®, ChemE Cube is an annual student competition where undergraduate university teams design, build, and demonstrate a 1 cubic foot plant to produce a chemistry defined in the annual problem statement. Teams compete on cube performance via a head-to-head duel and promote their technology through a 1-minute ad, poster, and 20-minute 'shark tank' style pitch to a panel of mock investors.`}
-          image={CC}
-        />
-
-        <CompCard
-          title="IChemE Young Engineers Awards"
-          about={`Recognising new and emerging talent is hugely important. The IChemE Young Engineers Awards for Innovation and Sustainability (YEAIS) celebrates the ideas and innovation emerging in the chemical engineering profession, as well as those innovative ideas being shared by young people who could become our future chemical engineers, supporting IChemE’s vision of engineering a more sustainable world.`}
-          image={IC}
-        />
-      </div>
-
-      <Footer />
-    </>
+  <div className='page-container pb-16 pt-32 md:pt-40'>
+    <Reveal className='mx-auto max-w-2xl text-center'>
+      <p className='eyebrow mb-4'>Where we compete</p>
+      <h1 className='heading-lg'>Competitions &amp; Achievements</h1>
+    </Reveal>
+    <RevealGroup className='mx-auto mt-12 max-w-5xl space-y-6' stagger={0.12}>
+      {competitions.map((c) => (
+        <RevealItem key={c.title}>
+          {c.title === 'OpenAir Carbon Removal Challenge' ? (
+            // The competition and our result in it, shown as one connected card
+            <section
+              aria-label='OpenAir Carbon Removal Challenge and our Honourable Mention'
+              className='overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-b from-surface via-surface to-accent/10 shadow-[0_0_60px_-20px_rgba(94,234,212,0.35)]'
+            >
+              <CompCard title={c.title} about={c.about} image={c.image} bare />
+              <div className='flex items-center gap-4 px-6 md:px-10' aria-hidden='true'>
+                <span className='h-px flex-1 bg-gradient-to-r from-transparent to-accent/50' />
+                <span className='flex items-center gap-2 rounded-full border border-accent/40 bg-canvas px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent'>
+                  <FiAward /> Our result
+                </span>
+                <span className='h-px flex-1 bg-gradient-to-l from-transparent to-accent/50' />
+              </div>
+              <AchievementCard {...oacrcAchievement} eyebrow='OACRC 2026' embedded />
+            </section>
+          ) : (
+            <CompCard title={c.title} about={c.about} image={c.image} />
+          )}
+        </RevealItem>
+      ))}
+    </RevealGroup>
+  </div>
   );
 };
 

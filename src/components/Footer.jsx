@@ -1,40 +1,102 @@
 import React from 'react';
-import './Footer.css';
-import { FaInstagram } from "react-icons/fa6";
-import { TiSocialLinkedin } from "react-icons/ti";
-import icon from '../assets/icon.png';
+import { Link } from 'react-router-dom';
+import { FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
+import { FiMail, FiPhone } from 'react-icons/fi';
+import icon from '../assets/logo-256.png';
+
+const contacts = [
+  { name: 'Omkumar Anghan', phone: '9727150696' },
+  { name: 'Jayant Deshmukh', phone: '9518340057' },
+];
+
+const quickLinks = [
+  { to: '/Research', label: 'Research & Development' },
+  { to: '/Process', label: 'Process Simulation' },
+  { to: '/Controls', label: 'Design & Control' },
+  { to: '/Business', label: 'Business & Media' },
+  { to: '/Team', label: 'Our Team' },
+  { to: '/Comp', label: 'Competitions & Achievements' },
+];
 
 const Footer = () => {
   return (
-    <footer className="bg-[#282c34] text-white text-center px-4 py-6">
-      <div className="flex flex-col md:flex-row items-center justify-between max-w-6xl mx-auto w-full gap-6">
-        {/* Logo */}
-        <div className="flex justify-center md:justify-start">
-          <img src={icon} alt="logo" className="w-28 h-28 md:w-40 md:h-40" />
-        </div>
-
-        {/* Main content */}
-        <div className="flex flex-col items-center md:items-start justify-center w-full md:w-3/4 space-y-2">
-          <p className="text-base">&copy; 2024. All rights reserved. ChemeCa_IITB</p>
-
-          <div className="flex items-center justify-center md:justify-start gap-3 mt-2">
-            <span>Follow us on</span>
-            <a href="https://in.linkedin.com/company/team-chemeca" target="_blank" rel="noopener noreferrer">
-              <TiSocialLinkedin className="text-3xl hover:text-emerald-300 social-icon" />
+    <footer className='mt-8 border-t border-line bg-surface'>
+      <div className='page-container grid gap-10 py-12 md:grid-cols-3'>
+        {/* Brand */}
+        <div className='flex flex-col items-start gap-4'>
+          <Link to='/' className='flex items-center gap-3' aria-label='ChemEca home'>
+            <img src={icon} alt='' className='h-12 w-12' loading='lazy' />
+            <span className='font-display text-2xl font-semibold'>ChemEca</span>
+          </Link>
+          <p className='text-sm leading-relaxed text-muted max-w-xs'>
+            IIT Bombay&apos;s student team for sustainable chemical engineering, from carbon capture to
+            cleaner processes.
+          </p>
+          <div className='flex gap-3'>
+            <a
+              href='https://in.linkedin.com/company/team-chemeca'
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='Team ChemEca on LinkedIn'
+              className='flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition hover:border-accent hover:text-accent'
+            >
+              <FaLinkedinIn className='h-4 w-4' />
             </a>
-            <a href="https://www.instagram.com/chemeca.iitb/" target="_blank" rel="noopener noreferrer">
-              <FaInstagram className="text-2xl hover:text-emerald-300 social-icon" />
+            <a
+              href='https://www.instagram.com/chemeca.iitb/'
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='Team ChemEca on Instagram'
+              className='flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition hover:border-accent hover:text-accent'
+            >
+              <FaInstagram className='h-4 w-4' />
             </a>
           </div>
-
-          <div className="text-sm mt-3 text-center md:text-left">
-            <p>Contact Us:</p>
-            <p>Yogesh Dangi: 7067503163, Saransh Vottery: 7509040303</p>
-            <a href="mailto:chemeca.iitb@gmail.com" className="hover:text-emerald-300">
-              chemeca.iitb@gmail.com
-            </a>
-          </div>
         </div>
+
+        {/* Explore */}
+        <nav aria-label='Footer'>
+          <p className='eyebrow mb-4'>Explore</p>
+          <ul className='grid grid-cols-1 gap-2 text-sm'>
+            {quickLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className='text-zinc-300 transition hover:text-accent'>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Contact */}
+        <div>
+          <p className='eyebrow mb-4'>Contact</p>
+          <ul className='space-y-3 text-sm'>
+            {contacts.map((c) => (
+              <li key={c.phone} className='flex items-center gap-3 text-zinc-300'>
+                <FiPhone className='h-4 w-4 shrink-0 text-accent' aria-hidden='true' />
+                <span>
+                  {c.name}:{' '}
+                  <a href={`tel:+91${c.phone}`} className='transition hover:text-accent'>
+                    {c.phone}
+                  </a>
+                </span>
+              </li>
+            ))}
+            <li className='flex items-center gap-3 text-zinc-300'>
+              <FiMail className='h-4 w-4 shrink-0 text-accent' aria-hidden='true' />
+              <a href='mailto:chemeca.iitb@gmail.com' className='transition hover:text-accent'>
+                chemeca.iitb@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className='border-t border-line'>
+        <p className='page-container py-5 text-center text-xs text-muted'>
+          &copy; {new Date().getFullYear()} Team ChemEca, IIT Bombay. All rights reserved.
+        </p>
       </div>
     </footer>
   );
